@@ -54,6 +54,12 @@ Você pode pesquisar por termos como:
 - A 01
 - administrativo
 
+## Acesse o projeto
+
+Você pode visualizar o projeto online clicando no link abaixo:
+
+[Ver Sistema Claviculário Demo](https://eduardamarinhodev.github.io/sistema-claviculario-demo/)
+
 ## Status do projeto
 
 Projeto em desenvolvimento.

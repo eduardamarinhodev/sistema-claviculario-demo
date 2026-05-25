@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claviculário Demo</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --fundo: #fafafa;
+            --destaque-cinza-fundo: #f3f3f3;
+            --apagado: #757271;
+            --azuldestaque: #4f59ed;
+            --preto: #101827;
+            --destaque-laranja: #fa6f17;
+            --branco: #ffffff;
+        }
+
+        body {
+            background: var(--fundo);
+            color: var(--apagado);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: var(--destaque-cinza-fundo);
+            border-bottom: 3px solid var(--azuldestaque);
+            padding: 24px 32px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-demo {
+            width: 72px;
+            height: 72px;
+            border-radius: 14px;
+            background: var(--azuldestaque);
+            color: var(--branco);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: 900;
+        }
+
+        .header-text h1 {
+            margin: 0;
+            font-size: 48px;
+            color: var(--azuldestaque);
+            font-weight: 900;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        .header-text p {
+            margin: 0;
+            font-size: 11px;
+            color: var(--apagado);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        .container {
+            padding: 32px;
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .aviso-demo {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-left: 5px solid var(--destaque-laranja);
+            padding: 14px 18px;
+            border-radius: 8px;
+            color: var(--preto);
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .botaobusca {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .area-busca input {
+            width: 100%;
+            background: var(--destaque-cinza-fundo);
+            padding: 18px 60px 18px 22px;
+            font-family: 'Poppins', sans-serif;
+            border: 3px solid #757271;
+            border-radius: 6px;
+            font-size: 20px;
+            color: var(--preto);
+            outline: none;
+            transition: border-color 0.2s;
+            letter-spacing: 0.5px;
+        }
+
+        .Campobusca::placeholder {
+            color: var(--apagado);
+        }
+
+        .Campobusca:focus {
+            border-color: var(--azuldestaque);
+        }
+
+        .buscaLupa {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 25px;
+            pointer-events: none;
+            transition: color 0.2s;
+        }
+
+        .Campobusca:focus + .buscaLupa {
+            color: var(--azuldestaque);
+        }
+
+        .filtro {
+            font-size: 13px;
+            color: var(--apagado);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding-left: 2px;
+        }
+
+        .estatisticas {
+            display: flex;
+            gap: 24px;
+            padding: 24px 0;
+        }
+
+        .stat {
+            font-size: 11px;
+            color: var(--apagado);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat span {
+            color: var(--azuldestaque);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .AreaResultados {
+            font-size: 11px;
+            color: var(--apagado);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--destaque-laranja);
+        }
+
+        .card-resultado {
+            background: var(--branco);
+            border: 1px solid #e5e5e5;
+            border-left: 5px solid var(--azuldestaque);
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-chave {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nome-ambiente {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--preto);
+        }
+
+        .setor-chave {
+            font-size: 13px;
+            color: var(--apagado);
+            font-weight: 400;
+        }
+
+        .numero-chave {
+            font-size: 34px;
+            font-weight: 900;
+            color: #000;
+            white-space: nowrap;
+            text-align: right;
+        }
+
+        .sem-resultado {
+            background: var(--branco);
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 18px 22px;
+            color: var(--preto);
+        }
+
+        @media (max-width: 650px) {
+            .header {
+                padding: 20px;
+                align-items: flex-start;
+            }
+
+            .logo-demo {
+                width: 56px;
+                height: 56px;
+                font-size: 22px;
+            }
+
+            .header-text h1 {
+                font-size: 34px;
+            }
+
+            .container {
+                padding: 24px 18px;
+            }
+
+            .card-resultado {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .numero-chave {
+                font-size: 30px;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-demo">C</div>
+        <div class="header-text">
+            <h1>Claviculário</h1>
+            <p>Sistema demo de busca de chaves</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="aviso-demo">
+            <strong>Versão demonstrativa:</strong> os dados abaixo são fictícios e foram criados apenas para portfólio.
+        </div>
+
+        <section class="area-busca">
+            <div class="botaobusca">
+                <input
+                    type="text"
+                    class="Campobusca"
+                    id="campobusca"
+                    placeholder="Digite o nome da chave..."
+                    autocomplete="off"
+                    autofocus
+                >
+                <span class="buscaLupa">⌕</span>
+            </div>
+
+            <div class="filtro">Digite o nome do ambiente, setor ou número da chave para buscar em tempo real</div>
+        </section>
+
+        <div class="estatisticas">
+            <div class="stat">Total: <span id="totalCount">0</span> chaves</div>
+            <div class="stat">Encontradas: <span id="foundCount">—</span></div>
+        </div>
+
+        <div class="resultados-area">
+            <div id="AreaResultados" class="AreaResultados" style="display:none">Resultados</div>
+            <div id="resultados"></div>
+        </div>
+    </main>
+
+    <script>
+        const chaves = [
+            { nome: "Recepção Principal", chave: "A 01", setor: "Administrativo" },
+            { nome: "Recepção Secundária", chave: "A 02", setor: "Administrativo" },
+            { nome: "Sala de Reunião A", chave: "A 03", setor: "Administrativo" },
+            { nome: "Sala de Reunião B", chave: "A 04", setor: "Administrativo" },
+            { nome: "Sala da Coordenação", chave: "A 05", setor: "Administrativo" },
+            { nome: "Sala da Diretoria", chave: "A 06", setor: "Administrativo" },
+            { nome: "Sala de Atendimento 1", chave: "A 07", setor: "Administrativo" },
+            { nome: "Sala de Atendimento 2", chave: "A 08", setor: "Administrativo" },
+            { nome: "Arquivo Administrativo", chave: "A 09", setor: "Administrativo" },
+            { nome: "Sala de Contratos", chave: "A 10", setor: "Administrativo" },
+            { nome: "Copa Administrativa", chave: "A 11", setor: "Administrativo" },
+            { nome: "Armário Administrativo", chave: "A 12", setor: "Administrativo" },
+            { nome: "Auditório Principal", chave: "B 01", setor: "Eventos" },
+            { nome: "Auditório Anexo", chave: "B 02", setor: "Eventos" },
+            { nome: "Sala Multiuso", chave: "B 03", setor: "Eventos" },
+            { nome: "Sala de Treinamento", chave: "B 04", setor: "Eventos" },
+            { nome: "Sala de Apoio Eventos", chave: "B 05", setor: "Eventos" },
+            { nome: "Depósito de Cadeiras", chave: "B 06", setor: "Eventos" },
+            { nome: "Depósito de Mesas", chave: "B 07", setor: "Eventos" },
+            { nome: "Cabine de Som", chave: "B 08", setor: "Eventos" },
+            { nome: "Sala de Projeção", chave: "B 09", setor: "Eventos" },
+            { nome: "Camarim 1", chave: "B 10", setor: "Eventos" },
+            { nome: "Camarim 2", chave: "B 11", setor: "Eventos" },
+            { nome: "Armário de Eventos", chave: "B 12", setor: "Eventos" },
+            { nome: "Copa Geral", chave: "C 01", setor: "Apoio" },
+            { nome: "Cozinha", chave: "C 02", setor: "Apoio" },
+            { nome: "Cozinha Restrita", chave: "C 03", setor: "Apoio" },
+            { nome: "Lavanderia", chave: "C 04", setor: "Apoio" },
+            { nome: "Depósito de Limpeza", chave: "C 05", setor: "Apoio" },
+            { nome: "Sala de Serviços Gerais", chave: "C 06", setor: "Apoio" },
+            { nome: "Almoxarifado Apoio", chave: "C 07", setor: "Apoio" },
+            { nome: "Armário de Materiais", chave: "C 08", setor: "Apoio" },
+            { nome: "Sala de Descanso", chave: "C 09", setor: "Apoio" },
+            { nome: "Banheiro Funcionários", chave: "C 10", setor: "Apoio" },
+            { nome: "Vestiário Feminino", chave: "C 11", setor: "Apoio" },
+            { nome: "Vestiário Masculino", chave: "C 12", setor: "Apoio" },
+            { nome: "Almoxarifado Central", chave: "D 01", setor: "Estoque" },
+            { nome: "Estoque de Escritório", chave: "D 02", setor: "Estoque" },
+            { nome: "Estoque de Equipamentos", chave: "D 03", setor: "Estoque" },
+            { nome: "Arquivo Morto", chave: "D 04", setor: "Estoque" },
+            { nome: "Depósito A", chave: "D 05", setor: "Estoque" },
+            { nome: "Depósito B", chave: "D 06", setor: "Estoque" },
+            { nome: "Sala de Ferramentas", chave: "D 07", setor: "Estoque" },
+            { nome: "Armário de Manutenção", chave: "D 08", setor: "Estoque" },
+            { nome: "Sala de Patrimônio", chave: "D 09", setor: "Estoque" },
+            { nome: "Depósito Externo", chave: "D 10", setor: "Estoque" },
+            { nome: "Sala de Inventário", chave: "D 11", setor: "Estoque" },
+            { nome: "Armário de Chaves Reserva", chave: "D 12", setor: "Estoque" },
+            { nome: "Sala Financeira", chave: "E 01", setor: "Financeiro" },
+            { nome: "Tesouraria Demo", chave: "E 02", setor: "Financeiro" },
+            { nome: "Sala Fiscal", chave: "E 03", setor: "Financeiro" },
+            { nome: "Arquivo Financeiro", chave: "E 04", setor: "Financeiro" },
+            { nome: "Armário Financeiro", chave: "E 05", setor: "Financeiro" },
+            { nome: "Sala de Pagamentos", chave: "E 06", setor: "Financeiro" },
+            { nome: "Sala de Conferência", chave: "E 07", setor: "Financeiro" },
+            { nome: "Cofre Demo", chave: "E 08", setor: "Financeiro" },
+            { nome: "Sala de Documentos", chave: "E 09", setor: "Financeiro" },
+            { nome: "Atendimento Financeiro", chave: "E 10", setor: "Financeiro" },
+            { nome: "Sala de Relatórios", chave: "E 11", setor: "Financeiro" },
+            { nome: "Recepção Financeira", chave: "E 12", setor: "Financeiro" },
+            { nome: "Sala Técnica", chave: "F 01", setor: "Tecnologia" },
+            { nome: "Sala de Equipamentos", chave: "F 02", setor: "Tecnologia" },
+            { nome: "Estúdio de Gravação", chave: "F 03", setor: "Tecnologia" },
+            { nome: "Laboratório de Informática", chave: "F 04", setor: "Tecnologia" },
+            { nome: "Rack de Rede", chave: "F 05", setor: "Tecnologia" },
+            { nome: "Sala de Suporte", chave: "F 06", setor: "Tecnologia" },
+            { nome: "Depósito de Cabos", chave: "F 07", setor: "Tecnologia" },
+            { nome: "Armário de Notebooks", chave: "F 08", setor: "Tecnologia" },
+            { nome: "Sala de Mídia", chave: "F 09", setor: "Tecnologia" },
+            { nome: "Ilha de Edição", chave: "F 10", setor: "Tecnologia" },
+            { nome: "Sala de Sistemas", chave: "F 11", setor: "Tecnologia" },
+            { nome: "Oficina de TI", chave: "F 12", setor: "Tecnologia" },
+            { nome: "Portão Principal", chave: "P 01", setor: "Acessos" },
+            { nome: "Portão Lateral", chave: "P 02", setor: "Acessos" },
+            { nome: "Portão dos Fundos", chave: "P 03", setor: "Acessos" },
+            { nome: "Garagem", chave: "P 04", setor: "Acessos" },
+            { nome: "Estacionamento Interno", chave: "P 05", setor: "Acessos" },
+            { nome: "Estacionamento Externo", chave: "P 06", setor: "Acessos" },
+            { nome: "Entrada de Serviço", chave: "P 07", setor: "Acessos" },
+            { nome: "Controle de Portão", chave: "P 08", setor: "Acessos" },
+            { nome: "Casa de Bombas", chave: "P 09", setor: "Acessos" },
+            { nome: "Central de Energia", chave: "P 10", setor: "Acessos" },
+            { nome: "Central de Gás", chave: "P 11", setor: "Acessos" },
+            { nome: "Porta de Emergência", chave: "P 12", setor: "Acessos" },
+            { nome: "Sala Infantil", chave: "G 01", setor: "Salas Diversas" },
+            { nome: "Sala de Estudos", chave: "G 02", setor: "Salas Diversas" },
+            { nome: "Sala de Leitura", chave: "G 03", setor: "Salas Diversas" },
+            { nome: "Sala de Música", chave: "G 04", setor: "Salas Diversas" },
+            { nome: "Sala de Artes", chave: "G 05", setor: "Salas Diversas" },
+            { nome: "Sala de Projetos", chave: "G 06", setor: "Salas Diversas" }
+        ];
+
+        const campoBusca = document.getElementById("campobusca");
+        const divResultados = document.getElementById("resultados");
+        const rotuloResultados = document.getElementById("AreaResultados");
+        const contadorTotal = document.getElementById("totalCount");
+        const contadorEncontrados = document.getElementById("foundCount");
+
+        contadorTotal.textContent = chaves.length;
+
+        function normalizar(texto) {
+            return texto
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9\s]/g, "");
+        }
+
+        function mostrarResultados(lista) {
+            divResultados.innerHTML = "";
+
+            if (lista.length === 0) {
+                divResultados.innerHTML = '<p class="sem-resultado">Nenhuma chave encontrada.</p>';
+                contadorEncontrados.textContent = 0;
+                rotuloResultados.style.display = "block";
+                return;
+            }
+
+            lista.forEach(function(item) {
+                divResultados.innerHTML += `
+                    <div class="card-resultado">
+                        <div class="info-chave">
+                            <div class="nome-ambiente">${item.nome}</div>
+                            <div class="setor-chave">${item.setor}</div>
+                        </div>
+
+                        <div class="numero-chave">${item.chave}</div>
+                    </div>
+                `;
+            });
+
+            contadorEncontrados.textContent = lista.length;
+            rotuloResultados.style.display = "block";
+        }
+
+        campoBusca.addEventListener("input", function() {
+            const textoDigitado = normalizar(campoBusca.value);
+
+            if (textoDigitado === "") {
+                divResultados.innerHTML = "";
+                contadorEncontrados.textContent = "—";
+                rotuloResultados.style.display = "none";
+                return;
+            }
+
+            const resultadosFiltrados = chaves.filter(function(item) {
+                const nomeNormalizado = normalizar(item.nome);
+                const setorNormalizado = normalizar(item.setor);
+                const chaveNormalizada = normalizar(item.chave);
+
+                return (
+                    nomeNormalizado.includes(textoDigitado) ||
+                    setorNormalizado.includes(textoDigitado) ||
+                    chaveNormalizada.includes(textoDigitado)
+                );
+            });
+
+            mostrarResultados(resultadosFiltrados);
+        });
+    </script>
+</body>
+</html>
